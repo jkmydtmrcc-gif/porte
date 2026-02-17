@@ -5,9 +5,10 @@ import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import Features from './components/Features';
-import Gallery from './components/Gallery';
+import Gallery from './components/Gallery'; // Mala galerija za Home
 import UslugePage from './components/UslugePage';
 import KontaktPage from './components/KontaktPage';
+import GalleryPage from './components/GalleryPage'; // TVOJA NOVA VELIKA GALERIJA
 
 // Početna stranica (Home)
 const Home = () => (
@@ -20,7 +21,7 @@ const Home = () => (
     <Hero />
     <Stats />
     <Features />
-    <Gallery />
+    <Gallery /> {/* Ovo ostaje kao kratki preview na početnoj */}
     
     {/* Finalni CTA (Call to Action) */}
     <div className="py-40 px-6 text-center relative overflow-hidden bg-[#050505]">
@@ -45,15 +46,19 @@ const Home = () => (
 function App() {
   return (
     <Router>
-      <div className="bg-[#0a0a0a] min-h-screen flex flex-col font-sans selection:bg-[#4CAF50] selection:text-white">
-        <Navbar />
+      <div className="bg-[#0a0a0a] min-h-screen flex flex-col font-sans selection:bg-[#4CAF50] selection:text-white text-white">
+        {/* Navbar i Footer su izvan Routes jer se vide na SVIM stranicama */}
+        <Navbar /> 
+        
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/usluge" element={<UslugePage />} />
+            <Route path="/galerija" element={<GalleryPage />} /> {/* NOVA RUTA ZA 50 SLIKA */}
             <Route path="/kontakt" element={<KontaktPage />} />
           </Routes>
         </main>
+        
         <Footer />
       </div>
     </Router>
